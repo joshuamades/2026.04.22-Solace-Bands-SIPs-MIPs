@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-pulsing: pulsing 1s infinite;
+  --animate-tap-pulse: tap-pulse 0.35s ease-in-out;
+  --animate-scene-fade-in: scene-fade-in 0.6s ease-out both;
+  --animate-scene-zoom-in: scene-zoom-in 0.7s ease-out both;
+
+  @keyframes scene-fade-in {
+    0% {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scene-zoom-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes pulsing {
+    0% {
+      transform: scale(1);
+    }
+
+    50% {
+      transform: scale(1.1);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes tap-pulse {
+    0% {
+      transform: scale(1);
+    }
+
+    45% {
+      transform: scale(0.85);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  background: #F2F0F2;
+  transition: background 0.3s ease;
+}
+
+.app-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent;
+}
+
+.app {
+  position: absolute;
+  width: 420px;
+  height: 820px;
+  transform-origin: top left;
+  will-change: transform;
+  background: transparent;
+  color: #1a1a1a;
+  z-index: 10;
+}
+
+.scene__brand {
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+.scene__title {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  color: #1a1a1a;
+}
+
+.boxes-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 26px;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.boxes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  place-items: center;
+}
+
+.shop-now-btn {
+  background: #1a1a1a;
+  color: #ffffff;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 12px 36px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.shop-now-btn:hover {
+  background: #000000;
+}
